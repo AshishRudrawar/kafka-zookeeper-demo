@@ -19,12 +19,12 @@ public class Producer {
         props.put("retries", 3);
 
         try (KafkaProducer<String, String> producer = new KafkaProducer<>(props)) {
-            // Check if running in demo mode (no interactive input)
-            boolean isDemoMode = System.console() == null;
+            // Check if demo mode is explicitly requested via environment variable
+            boolean isDemoMode = "true".equalsIgnoreCase(System.getenv("DEMO_MODE"));
             
             if (isDemoMode) {
                 // Demo mode: send sample messages automatically
-                System.out.println("Producer running in demo mode (no interactive input detected)");
+                System.out.println("Producer running in demo mode (DEMO_MODE=true)");
                 String[] demoMessages = {
                     "Demo message 1: Hello Kafka",
                     "Demo message 2: Testing producer",
@@ -36,9 +36,10 @@ public class Producer {
                 }
                 System.out.println("Producer demo finished. messages=" + demoMessages.length);
             } else {
-                // Interactive mode: read from stdin
+                // Interactive mode: read from stdin (default for 2-terminal setup)
                 try (Scanner scanner = new Scanner(System.in)) {
                     System.out.println("Producer started. Type messages (exit to quit):");
+                    System.out.println("(Running in interactive mode - type your messages below)");
 
                     int count = 0;
                     while (true) {
@@ -51,7 +52,12 @@ public class Producer {
                                 System.out.println("\nNo input available. Exiting.");
                                 break;
                             }
-                            text = scanner.nextLine();
+                            text = scanner.nextLine().trim();
+                            
+                            // Handle empty lines
+                            if (text.isEmpty()) {
+                                continue;
+                            }
                         } catch (NoSuchElementException e) {
                             System.out.println("\nInput stream closed. Exiting.");
                             break;

@@ -2,33 +2,36 @@
 
 Quick reference guide with copy-paste examples for common Kafka tasks.
 
-> **Note**: Producer now supports two modes:
-> - **Demo Mode**: Automatically sends 3 sample messages (runs without terminal input)
-> - **Interactive Mode**: Type messages from terminal (use `< /dev/tty` on macOS)
+> **New**: Interactive mode is now the default! Just run producer and type messages directly in 2 terminals.
 
 ## Quick Start (5 Minutes)
 
+**Terminal 1**: 
 ```bash
-# 1. Navigate to project
-cd /Users/ashishrudrawar/workspace/Github/kafka-zookeeper-demo
-
-# 2. Set Java path
 export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
-
-# 3. Start Docker services
-docker compose up -d && sleep 10
-
-# 4. Build project
-./gradlew clean build
-
-# 5. Start consumer (Terminal 1)
+cd /Users/ashishrudrawar/workspace/Github/kafka-zookeeper-demo
 ./gradlew runConsumer
-
-# 6. Start producer (Terminal 2) - Demo Mode (easiest!)
-./gradlew runProducer
-
-# 7. You'll see 3 demo messages flow from producer to consumer ✓
 ```
+
+**Terminal 2** (in another terminal window):
+```bash
+export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
+cd /Users/ashishrudrawar/workspace/Github/kafka-zookeeper-demo
+./gradlew runProducer
+```
+
+Then just type in Terminal 2:
+```
+message> Hello!
+message> My message
+message> exit
+```
+
+You'll see both messages appear instantly in Terminal 1! ✨
+
+---
+
+## Example 1: Interactive Mode (Type Your Messages)
 
 ---
 

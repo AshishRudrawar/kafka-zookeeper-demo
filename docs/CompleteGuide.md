@@ -150,10 +150,11 @@ BUILD SUCCESSFUL in 20s
 
 ## Running Your First Producer/Consumer
 
+**Two simple terminals - just type messages!**
+
 ### Terminal 1: Start Consumer
 
 ```bash
-# Terminal 1
 export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
 cd /Users/ashishrudrawar/workspace/Github/kafka-zookeeper-demo
 ./gradlew runConsumer
@@ -164,45 +165,31 @@ Expected output:
 Consumer started. Polling messages...
 ```
 
-The consumer will wait for messages.
+The consumer waits quietly for messages.
 
-### Terminal 2: Start Producer (Demo Mode)
+---
+
+### Terminal 2: Start Producer (Interactive)
 
 ```bash
-# Terminal 2 (new terminal window)
 export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
 cd /Users/ashishrudrawar/workspace/Github/kafka-zookeeper-demo
 ./gradlew runProducer
 ```
 
-Expected output (demo mode - sends sample messages automatically):
-```
-Producer running in demo mode (no interactive input detected)
-Sent to partition 0 offset 0
-Sent to partition 0 offset 1
-Sent to partition 0 offset 2
-Producer demo finished. messages=3
-```
-
-### Terminal 2: Start Producer (Interactive Mode)
-
-To send messages interactively from your terminal:
-
-```bash
-# Terminal 2
-export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
-cd /Users/ashishrudrawar/workspace/Github/kafka-zookeeper-demo
-
-# This opens the producer in interactive mode
-./gradlew runProducer < /dev/tty
-```
-
 Expected output:
 ```
 Producer started. Type messages (exit to quit):
-message> Hello from Kafka!
+(Running in interactive mode - type your messages below)
+message>
+```
+
+Now just **type your messages**:
+
+```
+message> Hello Kafka!
 Sent to partition 0 offset 0
-message> This is message 2
+message> This is awesome
 Sent to partition 0 offset 1
 message> Kafka rocks!
 Sent to partition 0 offset 2
@@ -210,14 +197,35 @@ message> exit
 Producer stopped. messages=3
 ```
 
-### See Consumer Receive
+---
 
-Terminal 1 shows:
+### See Messages Flow in Terminal 1
+
+While you type in Terminal 2, Terminal 1 shows:
 ```
 Consumer started. Polling messages...
-Received key=key-0 value=Hello from Kafka! partition=0 offset=0
-Received key=key-1 value=This is message 2 partition=0 offset=1
+Received key=key-0 value=Hello Kafka! partition=0 offset=0
+Received key=key-1 value=This is awesome partition=0 offset=1
 Received key=key-2 value=Kafka rocks! partition=0 offset=2
+```
+
+---
+
+### Demo Mode (Optional)
+
+To auto-send 3 demo messages without typing:
+
+```bash
+DEMO_MODE=true ./gradlew runProducer
+```
+
+Output:
+```
+Producer running in demo mode (DEMO_MODE=true)
+Sent to partition 0 offset X
+Sent to partition 0 offset Y
+Sent to partition 0 offset Z
+Producer demo finished. messages=3
 ```
 
 ---
