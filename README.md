@@ -60,9 +60,30 @@ kafka-zookeeper-demo/
 │   ├── Consumer.java         # Receives messages from "demo-topic"
 │   └── KafkaDemo.java        # Demo entry point
 └── docs/
-    ├── KafkaSetup.md         # Detailed setup guide
-    └── ProducerConsumerArchitecture.md
+    ├── KafkaSetup.md                      # Detailed setup guide
+    ├── ProducerConsumerArchitecture.md    # Architecture overview
+    ├── **CompleteGuide.md**               # ⭐ START HERE: Step-by-step tutorial
+    └── **PracticalExamples.md**           # Copy-paste examples & scenarios
 ```
+
+## 📚 Documentation
+
+- **[CompleteGuide.md](docs/CompleteGuide.md)** ⭐ **START HERE**
+  - Prerequisites & installation
+  - Understanding Kafka concepts
+  - Step-by-step setup
+  - 5 real-world scenarios with examples
+  - Troubleshooting guide
+
+- **[PracticalExamples.md](docs/PracticalExamples.md)** - Quick reference
+  - 5-minute quick start
+  - Copy-paste command examples
+  - 10 practical scenarios
+  - Debug & monitoring commands
+  - Performance tips
+
+- [ProducerConsumerArchitecture.md](docs/ProducerConsumerArchitecture.md) - Architecture details
+- [KafkaSetup.md](docs/KafkaSetup.md) - Setup reference
 
 ## Useful Commands
 
