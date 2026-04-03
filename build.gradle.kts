@@ -30,6 +30,8 @@ tasks.register<JavaExec>("runProducer") {
     description = "Run Kafka producer"
     mainClass.set("com.example.kafka.Producer")
     classpath = sourceSets["main"].runtimeClasspath
+    standardInput = System.`in`
+    isIgnoreExitValue = false
 }
 
 tasks.register<JavaExec>("runConsumer") {
@@ -37,6 +39,7 @@ tasks.register<JavaExec>("runConsumer") {
     description = "Run Kafka consumer"
     mainClass.set("com.example.kafka.Consumer")
     classpath = sourceSets["main"].runtimeClasspath
+    standardInput = System.`in`
 }
 
 tasks.register<JavaExec>("runDemo") {
@@ -44,4 +47,5 @@ tasks.register<JavaExec>("runDemo") {
     description = "Run Kafka demo"
     mainClass.set("com.example.kafka.KafkaDemo")
     classpath = sourceSets["main"].runtimeClasspath
+    standardInput = System.`in`
 }
