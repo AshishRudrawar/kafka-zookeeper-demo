@@ -1,38 +1,85 @@
 # Kafka + Zookeeper Demo
 
-This demo app shows a Kafka producer and consumer using local Docker-based Kafka + Zookeeper.
+Complete working example of Apache Kafka producer/consumer using Docker Compose for infrastructure and Java with Gradle for the application.
 
-## Start services
+## Prerequisites
+
+- Docker & Docker Compose
+- Java 21+
+- Gradle (included via wrapper)
+
+## Quick Start
+
+### 1) Start Services
 
 ```bash
 docker compose up -d
 ```
 
-## Build
-
+Verify:
 ```bash
-./gradlew clean build
+docker ps
 ```
 
-## Run
+### 2) Build
 
-Producer:
+```bash
+./gradlew build
+```
+
+### 3) Run Producer (open Terminal 1)
+
 ```bash
 ./gradlew runProducer
 ```
 
-Consumer:
+Type messages and press Enter. Type `exit` to quit.
+
+### 4) Run Consumer (open Terminal 2)
+
 ```bash
 ./gradlew runConsumer
 ```
 
-Demo info:
-```bash
-./gradlew runDemo
-```
-
-## Clean up
+### 5) Stop Services
 
 ```bash
 docker compose down
 ```
+
+## Project Structure
+
+```
+kafka-zookeeper-demo/
+├── build.gradle.kts          # Gradle configuration with Kafka client
+├── docker-compose.yml        # Zookeeper + Kafka services
+├── Makefile                  # Convenience commands
+├── README.md                 # This file
+├── src/main/java/com/example/kafka/
+│   ├── Producer.java         # Sends messages to "demo-topic"
+│   ├── Consumer.java         # Receives messages from "demo-topic"
+│   └── KafkaDemo.java        # Demo entry point
+└── docs/
+    ├── KafkaSetup.md         # Detailed setup guide
+    └── ProducerConsumerArchitecture.md
+```
+
+## Useful Commands
+
+```bash
+make docker-up              # Start Docker services
+make docker-down            # Stop Docker services
+make build                  # Build project
+make run-producer           # Run producer
+make run-consumer           # Run consumer
+make test                   # Run tests
+```
+
+## Technology Stack
+
+- **Apache Kafka**: 7.6.0 (Confluent Platform)
+- **Zookeeper**: 7.6.0 (Confluent Platform)
+- **Java**: 21
+- **Gradle**: 9.4.1
+- **Kafka Client**: 3.6.1
+
