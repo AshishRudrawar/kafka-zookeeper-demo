@@ -2,6 +2,10 @@
 
 Quick reference guide with copy-paste examples for common Kafka tasks.
 
+> **Note**: Producer now supports two modes:
+> - **Demo Mode**: Automatically sends 3 sample messages (runs without terminal input)
+> - **Interactive Mode**: Type messages from terminal (use `< /dev/tty` on macOS)
+
 ## Quick Start (5 Minutes)
 
 ```bash
@@ -20,32 +24,56 @@ docker compose up -d && sleep 10
 # 5. Start consumer (Terminal 1)
 ./gradlew runConsumer
 
-# 6. Start producer (Terminal 2)
+# 6. Start producer (Terminal 2) - Demo Mode (easiest!)
 ./gradlew runProducer
-# Then type: Hello Kafka!
-# And type: exit
 
-# 7. You'll see the message in Terminal 1 ✓
+# 7. You'll see 3 demo messages flow from producer to consumer ✓
 ```
 
 ---
 
-## Example 1: Basic Message Exchange
+## Example 1: Demo Mode (Automatic Messages)
+
+**Fastest way to test**: Demo mode sends 3 sample messages automatically.
 
 **Terminal 1**: Consumer
 ```bash
 ./gradlew runConsumer
 ```
 
-Output while waiting:
-```
-Consumer started. Polling messages...
-.  (dots appear while polling)
-```
-
-**Terminal 2**: Producer
+**Terminal 2**: Producer (Demo Mode)
 ```bash
 ./gradlew runProducer
+```
+
+**Expected Output**:
+```
+Producer running in demo mode (no interactive input detected)
+Sent to partition 0 offset 0
+Sent to partition 0 offset 1
+Sent to partition 0 offset 2
+Producer demo finished. messages=3
+
+# Consumer sees:
+Received key=key-0 value=Demo message 1: Hello Kafka partition=0 offset=0
+Received key=key-1 value=Demo message 2: Testing producer partition=0 offset=1
+Received key=key-2 value=Demo message 3: All systems go! partition=0 offset=2
+```
+
+---
+
+## Example 2: Interactive Mode (Type Your Messages)
+
+**For interactive typing on macOS**:
+
+**Terminal 1**: Consumer
+```bash
+./gradlew runConsumer
+```
+
+**Terminal 2**: Producer (Interactive Mode)
+```bash
+./gradlew runProducer < /dev/tty
 ```
 
 Then type messages:

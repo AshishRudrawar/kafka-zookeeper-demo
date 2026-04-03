@@ -166,7 +166,7 @@ Consumer started. Polling messages...
 
 The consumer will wait for messages.
 
-### Terminal 2: Start Producer
+### Terminal 2: Start Producer (Demo Mode)
 
 ```bash
 # Terminal 2 (new terminal window)
@@ -175,16 +175,31 @@ cd /Users/ashishrudrawar/workspace/Github/kafka-zookeeper-demo
 ./gradlew runProducer
 ```
 
+Expected output (demo mode - sends sample messages automatically):
+```
+Producer running in demo mode (no interactive input detected)
+Sent to partition 0 offset 0
+Sent to partition 0 offset 1
+Sent to partition 0 offset 2
+Producer demo finished. messages=3
+```
+
+### Terminal 2: Start Producer (Interactive Mode)
+
+To send messages interactively from your terminal:
+
+```bash
+# Terminal 2
+export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
+cd /Users/ashishrudrawar/workspace/Github/kafka-zookeeper-demo
+
+# This opens the producer in interactive mode
+./gradlew runProducer < /dev/tty
+```
+
 Expected output:
 ```
 Producer started. Type messages (exit to quit):
-message>
-```
-
-### Send Messages
-
-In Terminal 2:
-```
 message> Hello from Kafka!
 Sent to partition 0 offset 0
 message> This is message 2
